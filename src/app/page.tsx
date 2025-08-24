@@ -143,10 +143,10 @@ export default function Home() {
         </p>
       </header>
       
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div className="max-w-4xl mx-auto flex flex-col items-center gap-12">
         {paragraphs.map((paragraph, i) => {
             return (
-              <GlassBox key={i}>
+              <GlassBox key={i} className="animate-sway">
                 {paragraph.split('\n').map((line, index) => <p key={index}>{line}</p>)}
               </GlassBox>
             );

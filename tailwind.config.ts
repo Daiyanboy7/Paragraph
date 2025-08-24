@@ -10,9 +10,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['Inter', 'sans-serif'],
-        headline: ['Cormorant Garamond', 'serif'],
-        serif: ['Cormorant Garamond', 'serif'],
+        body: ['Comic Neue', 'sans-serif'],
+        headline: ['Comic Neue', 'sans-serif'],
+        serif: ['Comic Neue', 'serif'],
         code: ['monospace'],
       },
       colors: {
