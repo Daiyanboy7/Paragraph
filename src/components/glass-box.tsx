@@ -15,7 +15,7 @@ export function GlassBox({ children, className, ...props }: GlassBoxProps) {
         'relative w-full rounded-2xl p-6 overflow-hidden',
         'bg-secondary/30 backdrop-blur-xl border border-primary/20',
         'shadow-lg shadow-primary/10',
-        'transition-all duration-500 ease-in-out hover:shadow-2xl hover:shadow-primary/20 hover:border-primary/50 hover:-translate-y-2',
+        'transition-all duration-500 ease-in-out hover:shadow-2xl hover:shadow-primary/20 hover:border-primary/50 hover:-translate-y-2 hover:rotate-[-1deg]',
         className
       )}
       {...props}

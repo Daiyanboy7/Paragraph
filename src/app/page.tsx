@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { GlassBox } from '@/components/glass-box';
 import { RocketAnimation } from '@/components/rocket-animation';
 
 const initialText = `A Day Labourer
@@ -47,28 +47,24 @@ export default function Home() {
       />
       
       <header className="text-center mb-16">
-        <h1 className="text-5xl sm:text-7xl font-bold text-foreground tracking-tighter">
-          Paragraphs
+        <h1 className="text-5xl sm:text-7xl font-headline font-bold text-foreground tracking-tighter">
+          Vitreous Writer
         </h1>
         <p className="text-muted-foreground mt-4 text-md sm:text-lg max-w-2xl mx-auto">
-          A collection of literary works presented in a modern, engaging interface.
+          An AI-powered writing space with a fluent, glassy design.
         </p>
       </header>
       
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {paragraphs.map((paragraph, i) => (
-            <Card 
+            <GlassBox 
               key={i} 
-              className="animate-fade-in-up hover:-translate-y-2 transition-transform duration-300 ease-in-out"
+              className="animate-fade-in-up"
               style={{ animationDelay: `${i * 150}ms` }}
             >
-              <CardHeader>
-                <CardTitle className="text-primary">{paragraph.title}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-card-foreground/80 leading-relaxed">{paragraph.content}</p>
-              </CardContent>
-            </Card>
+              <h2 className="text-2xl font-bold text-primary font-headline mb-4">{paragraph.title}</h2>
+              <p>{paragraph.content}</p>
+            </GlassBox>
           ))
         }
       </div>
