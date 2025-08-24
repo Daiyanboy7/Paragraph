@@ -11,7 +11,8 @@ export default {
     extend: {
       fontFamily: {
         body: ['Inter', 'sans-serif'],
-        headline: ['Inter', 'sans-serif'],
+        headline: ['Cormorant Garamond', 'serif'],
+        serif: ['Cormorant Garamond', 'serif'],
         code: ['monospace'],
       },
       colors: {
@@ -89,8 +90,8 @@ export default {
           },
         },
         'sway': {
-          'from': { transform: 'rotate(-2deg) translateX(-10px)' },
-          'to': { transform: 'rotate(2deg) translateX(10px)' },
+          '0%': { transform: 'rotate(-1deg) translateX(-5px)' },
+          '100%': { transform: 'rotate(1deg) translateX(5px)' },
         },
         'fade-in-up': {
             '0%': {
@@ -106,7 +107,7 @@ export default {
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
-        'sway': 'sway 20s infinite alternate ease-in-out',
+        'sway': 'sway 15s infinite alternate cubic-bezier(0.33, 1, 0.68, 1)',
         'fade-in-up': 'fade-in-up 0.8s cubic-bezier(0.33, 1, 0.68, 1) forwards'
       },
     },

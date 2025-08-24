@@ -23,16 +23,30 @@ const SuggestLayoutOutputSchema = z.object({
   placements: z
     .array(
       z.object({
-        paragraphIndex: z.number().describe('The index of the paragraph.'),
-        x: z.number().describe('The x coordinate of the paragraph.'),
-        y: z.number().describe('The y coordinate of the paragraph.'),
+        paragraphIndex: z
+          .number()
+          .describe('The index of the paragraph from the input array.'),
+        x: z
+          .number()
+          .describe(
+            'The x coordinate (in pixels) for the top-left of the paragraph box.'
+          ),
+        y: z
+          .number()
+          .describe(
+            'The y coordinate (in pixels) for the top-left of the paragraph box.'
+          ),
       })
     )
-    .describe('The suggested placements for the paragraphs.'),
+    .describe(
+      'The suggested placements for the paragraphs. The coordinates should be within a 1024x1200 pixel canvas and ensure that boxes can overlap but remain readable.'
+    ),
 });
 export type SuggestLayoutOutput = z.infer<typeof SuggestLayoutOutputSchema>;
 
-export async function suggestLayout(input: SuggestLayoutInput): Promise<SuggestLayoutOutput> {
+export async function suggestLayout(
+  input: SuggestLayoutInput
+): Promise<SuggestLayoutOutput> {
   return suggestLayoutFlow(input);
 }
 
@@ -40,15 +54,20 @@ const prompt = ai.definePrompt({
   name: 'suggestLayoutPrompt',
   input: {schema: SuggestLayoutInputSchema},
   output: {schema: SuggestLayoutOutputSchema},
-  prompt: `You are an AI layout assistant. You will take in paragraphs of text, and respond with suggestions for how they should be laid out in a floating UI.
+  prompt: `You are an AI graphic designer specializing in minimalist and harmonious layouts. Your task is to arrange a series of text paragraphs on a digital canvas.
 
-  The UI is based on floating elements, with a soft lavender primary color, very light gray background, and light blue accent color.
+The canvas is a single, scrollable plane with a very light gray background. The paragraphs will be displayed in "glassmorphism" style boxes – translucent with a blurred background, rounded corners, and a subtle border. These boxes have a fixed width of 350px.
 
-  The elements should sway back and forth indefinitely.
+Your goal is to create a visually pleasing, balanced, and "floating" composition. The boxes should overlap to create a sense of depth and fluidity, but not so much that any box is completely obscured. They should feel scattered yet intentionally placed, like scattered petals on water.
 
-  Return the placements as JSON, with each placement containing the paragraph index, and x and y coordinates.
+The total canvas size available is 1024px wide and can be as tall as needed, though try to keep it compact. The coordinates you provide will be for the top-left corner of each paragraph box.
 
-  Paragraphs: {{paragraphs}}`,
+Here are the paragraphs to lay out:
+{{#each paragraphs}}
+- Paragraph {{index}}: "{{this}}"
+{{/each}}
+
+Please provide the x and y coordinates for each paragraph index to achieve this aesthetic. Ensure the arrangement is creative and avoids simple grid-like patterns. The placements should look intentionally artistic.`,
 });
 
 const suggestLayoutFlow = ai.defineFlow(

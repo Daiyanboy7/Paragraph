@@ -21,6 +21,7 @@ export function GlassBox({ children, x, y, delay = 0, className }: GlassBoxProps
         'absolute w-[350px] rounded-2xl p-6 shadow-2xl shadow-primary/10',
         'bg-white/20 dark:bg-black/20 backdrop-blur-lg border border-white/20',
         'opacity-0 animate-fade-in-up motion-safe:animate-sway',
+        'transition-all duration-1000 ease-in-out',
         className
       )}
       style={{
@@ -28,9 +29,12 @@ export function GlassBox({ children, x, y, delay = 0, className }: GlassBoxProps
         top: `${y}px`,
         // @ts-ignore
         'animationDelay': `${delay}ms, ${swayDelay}`,
+        '--tw-translate-x': '0px',
+        '--tw-translate-y': '0px',
+        '--tw-rotate': '0deg',
       }}
     >
-      <p className="text-foreground/90 leading-relaxed">{children}</p>
+      <div className="font-serif text-lg text-foreground/90 leading-relaxed space-y-4">{children}</div>
     </div>
   );
 }
