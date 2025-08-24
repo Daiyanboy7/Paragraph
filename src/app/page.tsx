@@ -1,53 +1,63 @@
+
 "use client";
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { suggestLayout, type SuggestLayoutOutput } from '@/ai/flows/suggest-layout';
 import { GlassBox } from '@/components/glass-box';
 import { Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-
-const paragraphs = [
-  "In the heart of a digital cosmos, where ideas swirl like nascent galaxies, Vitreous Writer was born. It is not merely a tool, but a sanctuary for thoughts, a canvas of liquid crystal where words flow with an ethereal grace.",
-  "Each paragraph is encapsulated within its own glassy vessel, a rounded rectangle of possibility that drifts in a serene, zero-gravity expanse. These containers are more than just boundaries; they are lenses that focus creativity, shimmering with a soft, lavender light.",
-  "Our AI, a silent cartographer of composition, charts the course for your narrative. It suggests a celestial arrangement, a visual poetry where each text element finds its perfect orbit, creating a balanced and harmonious constellation of ideas.",
-  "The experience is fluent, seamless. Text materializes with a gentle fade, appearing as if whispered onto the screen. The entire interface sways with a slow, rhythmic pulse, a digital tide that cradles your work in a constant, soothing motion.",
-  "This is Vitreous Writer. A space where technology dissolves into artistry, where the boundary between writer and interface blurs, and where your words are free to float, to dance, to become... luminous."
-];
+import { Textarea } from '@/components/ui/textarea';
+import { Button } from '@/components/ui/button';
 
 export default function Home() {
+  const [paragraphs, setParagraphs] = useState<string[]>([]);
   const [layout, setLayout] = useState<SuggestLayoutOutput | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
+  const [text, setText] = useState('');
 
-  useEffect(() => {
-    const getLayout = async () => {
-      setIsLoading(true);
-      try {
-        const result = await suggestLayout({ paragraphs });
-        if (result && result.placements) {
-          setLayout(result);
-        } else {
-          throw new Error("AI did not return valid placements.");
-        }
-      } catch (e) {
-        console.error(e);
-        toast({
-          title: "AI Layout Failed",
-          description: "Could not generate an AI-assisted layout. Using a default arrangement.",
-          variant: "destructive",
-        });
-        const fallbackPlacements = paragraphs.map((_, index) => ({
-          paragraphIndex: index,
-          x: 50 + (index % 3) * 300,
-          y: 50 + Math.floor(index / 3) * 200,
-        }));
-        setLayout({ placements: fallbackPlacements });
-      } finally {
-        setIsLoading(false);
+  const getLayout = async (paragraphsToLayout: string[]) => {
+    if (paragraphsToLayout.length === 0) {
+      setLayout(null);
+      return;
+    }
+    setIsLoading(true);
+    setLayout(null);
+    try {
+      const result = await suggestLayout({ paragraphs: paragraphsToLayout });
+      if (result && result.placements) {
+        setParagraphs(paragraphsToLayout);
+        setLayout(result);
+      } else {
+        throw new Error("AI did not return valid placements.");
       }
-    };
-    getLayout();
-  }, [toast]);
+    } catch (e) {
+      console.error(e);
+      toast({
+        title: "AI Layout Failed",
+        description: "Could not generate an AI-assisted layout. Using a default arrangement.",
+        variant: "destructive",
+      });
+      const fallbackPlacements = paragraphsToLayout.map((_, index) => ({
+        paragraphIndex: index,
+        x: 50 + (index % 3) * 300,
+        y: 50 + Math.floor(index / 3) * 200,
+      }));
+      setParagraphs(paragraphsToLayout);
+      setLayout({ placements: fallbackPlacements });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleTextChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
+    setText(event.target.value);
+  };
+  
+  const handleSubmit = () => {
+    const paragraphsFromText = text.split('\n').filter(p => p.trim() !== '');
+    getLayout(paragraphsFromText);
+  }
 
   return (
     <main className="relative min-h-screen w-full overflow-auto bg-background p-8 font-body">
@@ -62,6 +72,20 @@ export default function Home() {
         </p>
       </header>
       
+      <div className="relative z-10 max-w-2xl mx-auto flex flex-col gap-4 mb-16">
+        <Textarea 
+          value={text}
+          onChange={handleTextChange}
+          placeholder="Enter your paragraphs here, separated by new lines..."
+          className="w-full min-h-[150px] bg-white/10 dark:bg-black/10 backdrop-blur-sm border-white/20"
+          rows={5}
+        />
+        <Button onClick={handleSubmit} disabled={isLoading}>
+          {isLoading ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
+          Arrange My Thoughts
+        </Button>
+      </div>
+
       <div className="relative h-[1200px] w-full max-w-6xl mx-auto">
         {isLoading ? (
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
@@ -71,6 +95,7 @@ export default function Home() {
         ) : (
           layout?.placements.map((placement, i) => {
             const paragraph = paragraphs[placement.paragraphIndex];
+            if (!paragraph) return null;
             return (
               <GlassBox
                 key={placement.paragraphIndex}
