@@ -4,26 +4,48 @@
 
 @layer base {
   :root {
-    --background: 222 84% 4%;
-    --foreground: 210 40% 98%;
-    --card: 222 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 346.8 98.6% 61.2%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 84.2% 60.2%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 346.8 98.6% 61.2%;
-    --radius: 0.5rem;
+    --background: 210 20% 98%;
+    --foreground: 215 28% 18%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 28% 18%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 28% 18%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 22% 95%;
+    --secondary-foreground: 215 28% 18%;
+    --muted: 210 22% 95%;
+    --muted-foreground: 216 12% 47%;
+    --accent: 24 94% 54%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 20% 91%;
+    --input: 214 20% 91%;
+    --ring: 217 91% 60%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 215 28% 18%;
+    --foreground: 210 20% 98%;
+    --card: 217 33% 22%;
+    --card-foreground: 210 20% 98%;
+    --popover: 217 33% 22%;
+    --popover-foreground: 210 20% 98%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 217 19% 27%;
+    --secondary-foreground: 210 20% 98%;
+    --muted: 217 19% 27%;
+    --muted-foreground: 217 10% 65%;
+    --accent: 24 94% 54%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 63% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 217 19% 27%;
+    --input: 217 19% 27%;
+    --ring: 217 91% 60%;
   }
 }
 
@@ -39,5 +61,16 @@
 @keyframes scroll {
   to {
     transform: translate(calc(-50% - 0.5rem));
+  }
+}
+
+@keyframes rocket-fly {
+  0% {
+    transform: translate(-10vw, 80vh) rotate(45deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(110vw, -20vh) rotate(45deg);
+    opacity: 1;
   }
 }

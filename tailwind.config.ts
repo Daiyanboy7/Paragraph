@@ -101,13 +101,24 @@ export default {
           to: {
             transform: 'translate(calc(-50% - 0.5rem))'
           }
+        },
+        'rocket-fly': {
+          '0%': {
+            transform: 'translate(-10vw, 80vh) rotate(45deg)',
+            opacity: '1'
+          },
+          '100%': {
+            transform: 'translate(110vw, -20vh) rotate(45deg)',
+            opacity: '1'
+          }
         }
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
         'fade-in-up': 'fade-in-up 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both',
-        'scroll': 'scroll 40s linear infinite'
+        'scroll': 'scroll 40s linear infinite',
+        'rocket-fly': 'rocket-fly 15s ease-in-out infinite'
       },
     },
   },
