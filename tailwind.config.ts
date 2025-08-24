@@ -96,12 +96,18 @@ export default {
                 opacity: '1',
                 transform: 'translateY(0) scale(1)'
             }
+        },
+        'scroll': {
+          to: {
+            transform: 'translate(calc(-50% - 0.5rem))'
+          }
         }
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
-        'fade-in-up': 'fade-in-up 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both'
+        'fade-in-up': 'fade-in-up 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both',
+        'scroll': 'scroll 40s linear infinite'
       },
     },
   },
