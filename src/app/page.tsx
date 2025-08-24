@@ -1,8 +1,11 @@
+
 "use client";
 
 import { useState, useEffect } from 'react';
 import { GlassBox } from '@/components/glass-box';
 import { RocketAnimation } from '@/components/rocket-animation';
+import { NeonName } from '@/components/neon-name';
+import { ScrollingText } from '@/components/scrolling-text';
 
 const initialText = `A Day Labourer
 The life of a day labourer is full of hard work, honesty, and sacrifice. A day labourer is also an important part of our country because he builds roads, carries bricks, and does all kinds of heavy work for society. Without his labour, our daily life would stop. He wakes up early in the morning, long before sunrise, and goes out in search of work with his tools on his shoulder. He works under the burning sun in summer, in the cold winter morning, and even in heavy rain. He digs soil, carries heavy loads, pulls rickshaws, or works at construction sites. His hands become rough, his body becomes weak and tired, but he never loses patience. After a whole day of sweat and struggle, he finally earns a small amount of money with hope and joy. His heart fills with happiness when he can buy food for his family. Yet his life is not free from sorrow. If he cannot find work, or if he falls sick, he and his family suffer from hunger. Sometimes, he does not even get fair wages for his hard labour. Even though he works so hard for all, he often cannot afford proper food, clothes, or education for his children. Many day labourers live in poverty, yet they continue their endless struggle for survival. The life of a day labourer is truly a story of courage, dedication, and silent contribution. We must respect, support, and honour our day labourers—they are also the true heroes of our land.
@@ -14,7 +17,7 @@ A Book Fair
 A book fair is a festival of knowledge, imagination, and creativity that inspires people of all ages. It creates a deep impact on society by spreading the love of reading and encouraging the habit of learning. People from all walks of life—students, teachers, children, and even elders—visit the fair with joy and excitement. The cheerful crowd, colorful decorations, and the fragrance of new books create a magical atmosphere that every book lover enjoys. A wide variety of books are available at a book fair, including novels, storybooks, poems, comics, science books, history, religion, and children’s books. There are also dictionaries, biographies, travel guides, and motivational books that attract readers of different tastes. Besides book stalls, there are other interesting corners like food stalls, art and craft shops, toy stalls, and traditional handmade item stores that add to the festive mood. The fair becomes most crowded in the evening and on holidays, especially on weekends. Families, friends, and students roam from stall to stall, buying their favorite books and enjoying the lively environment. Many exciting programmes are arranged, such as book launching events, poetry recitations, cultural shows, storytelling sessions, and discussions with famous writers. These programmes not only entertain visitors but also develop a love for literature and creativity. A book fair reminds us of the power of knowledge and the beauty of literature. A good book is like a true friend—it teaches, guides, and motivates a person throughout life. Truly, a book fair is not just an event; it is a celebration of wisdom, imagination, and the endless journey of learning.
 
 Your Visit to a Book Fair
-Last week, I had the wonderful opportunity to visit a book fair, which felt like a festival of knowledge, imagination, and creativity. It created a deep impact on me by spreading the love of reading and encouraging the habit of learning. People from all walks of life—students, teachers, children, and even elders—were visiting the fair with joy and excitement. The cheerful crowd, colorful decorations, and the fragrance of new books made the atmosphere magical. I saw a wide variety of books in the fair, including novels, storybooks, poems, comics, science books, history, religion, and children’s books. There were also dictionaries, biographies, travel guides, and motivational books that attract readers of different tastes. Besides the book stalls, I also enjoyed looking at food stalls, art and craft shops, toy stalls, and traditional handmade item stores that added to the festive mood. The fair became most crowded in the evening and on the weekend when I went. Families, friends, and students were roaming from stall to stall, buying their favorite books and enjoying the lively environment. I attended a poetry recitation and saw a new book launching event. Listening to writers and poets was an unforgettable experience for me. The visit reminded me of the power of knowledge and the beauty of literature. I bought a few books that I truly cherish. Truly, visiting a book fair is not just an outing; it is a celebration of wisdom, imagination, and the endless joy of learning.
+Last week, I had the wonderful opportunity to visit a book fair, which felt like a festival of knowledge, imagination, and creativity. It created a deep impact on me by spreading the love of reading and encouraging the habit of learning. People from all walks of life—students, teachers, children, and even elders—were visiting the fair with joy and excitement. The cheerful crowd, colorful decorations, and the fragrance of new books made the atmosphere magical. I saw a wide variety of books in the fair, including novels, storybooks, poems, comics, science books, history, religion, and children’s books. There were also dictionaries, biographies, travel guides, and motivational books that attracted readers of different tastes. Besides the book stalls, I also enjoyed looking at food stalls, art and craft shops, toy stalls, and traditional handmade item stores that added to the festive mood. The fair became most crowded in the evening and on the weekend when I went. Families, friends, and students were roaming from stall to stall, buying their favorite books and enjoying the lively environment. I attended a poetry recitation and saw a new book launching event. Listening to writers and poets was an unforgettable experience for me. The visit reminded me of the power of knowledge and the beauty of literature. I bought a few books that I truly cherish. Truly, visiting a book fair is not just an outing; it is a celebration of wisdom, imagination, and the endless joy of learning.
 
 Computer
 The computer is one of the greatest inventions of modern science. It is often called a magical machine because it has completely changed the way we live, learn, and work. A computer can store, process, and present information within seconds, which once took hours or even days. Truly, it is a wonder of technology. Today, computers are used everywhere—in schools, colleges, offices, banks, hospitals, shops, railways, airports, and even in our homes. Students use computers to learn lessons, prepare homework, practice typing, and gather unlimited knowledge from the internet. Teachers prepare presentations, collect materials, and make their classes more attractive with the help of computers. In offices, computers are used for writing reports, sending emails, storing data, and managing files. Doctors use them to diagnose diseases, keep patient records, and even perform complex surgeries with accuracy. Engineers and architects use computers for designing, drawing maps, and planning large projects. The computer has also made communication faster and easier. Through emails, social media, and video calls, we can connect instantly with people from any corner of the world. Moreover, it is a great source of entertainment—we can play games, watch movies, listen to music, and even paint or write stories on a computer. However, too much use of computers can be harmful to our health, especially to the eyes and brain. Children should avoid spending long hours on games or social media. So, we must use it wisely. In short, the computer is a blessing of modern science. It saves time, reduces effort, and makes life smarter, easier, and more enjoyable.
@@ -37,7 +40,7 @@ export default function Home() {
   }, []);
 
   return (
-    <main className="min-h-screen w-full p-4 sm:p-8 md:p-12 relative overflow-hidden dark">
+    <main className="min-h-screen w-full p-4 sm:p-8 md:p-12 relative overflow-hidden dark flex flex-col">
       <RocketAnimation />
       <div 
         className="absolute inset-0 -z-10"
@@ -46,16 +49,15 @@ export default function Home() {
         }}
       />
       
-      <header className="text-center mb-16">
+      <header className="text-center mb-8">
         <h1 className="text-5xl sm:text-7xl font-headline font-bold text-foreground tracking-tighter">
-          Vitreous Writer
+          PARAGRAPH
         </h1>
-        <p className="text-muted-foreground mt-4 text-md sm:text-lg max-w-2xl mx-auto">
-          An AI-powered writing space with a fluent, glassy design.
-        </p>
       </header>
       
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <ScrollingText />
+
+      <div className="flex-grow max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 py-8">
         {paragraphs.map((paragraph, i) => (
             <GlassBox 
               key={i} 
@@ -68,6 +70,10 @@ export default function Home() {
           ))
         }
       </div>
+
+      <footer className="w-full py-8 text-center">
+        <NeonName />
+      </footer>
     </main>
   );
 }
