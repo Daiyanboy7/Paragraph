@@ -12,14 +12,14 @@ export function GlassBox({ children, className, ...props }: GlassBoxProps) {
   return (
     <div
       className={cn(
-        'w-full rounded-lg p-6 shadow-md',
-        'bg-card/80 backdrop-blur-sm border border-white/10',
-        'transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-2',
+        'w-full rounded-xl p-6 shadow-lg',
+        'bg-secondary/50 border border-border',
+        'transition-all duration-300 ease-in-out hover:shadow-2xl hover:border-primary/50 hover:-translate-y-1',
         className
       )}
       {...props}
     >
-      <div className="font-serif text-lg text-foreground/90 leading-relaxed space-y-4">{children}</div>
+      <div className="text-base text-foreground/80 leading-relaxed">{children}</div>
     </div>
   );
 }

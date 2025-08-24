@@ -133,21 +133,30 @@ export default function Home() {
   }, []);
 
   return (
-    <main className="min-h-screen w-full bg-background p-4 sm:p-8">
-      <header className="text-center mb-12">
-        <h1 className="text-4xl sm:text-5xl font-bold font-headline text-foreground/90 tracking-tight">
+    <main className="min-h-screen w-full bg-background p-4 sm:p-8 md:p-12">
+      <header className="text-center mb-16">
+        <h1 className="text-4xl sm:text-5xl font-bold font-headline text-foreground tracking-tighter">
           Vitreous Writer
         </h1>
-        <p className="text-muted-foreground mt-2 text-md sm:text-lg">
-          Where your words float in a sea of tranquility.
+        <p className="text-muted-foreground mt-3 text-md sm:text-lg max-w-2xl mx-auto">
+          A modern, aesthetic space for your words to float, inspired by professional design.
         </p>
       </header>
       
-      <div className="max-w-4xl mx-auto flex flex-col items-center gap-12">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {paragraphs.map((paragraph, i) => {
+            const title = paragraph.substring(0, paragraph.indexOf('\n'));
+            const content = paragraph.substring(paragraph.indexOf('\n') + 1);
             return (
-              <GlassBox key={i} className="animate-sway">
-                {paragraph.split('\n').map((line, index) => <p key={index}>{line}</p>)}
+              <GlassBox 
+                key={i} 
+                className="animate-fade-in-up"
+                style={{ animationDelay: `${i * 100}ms` }}
+              >
+                <h2 className="text-xl font-bold font-headline mb-3 text-primary">{title}</h2>
+                <div className="space-y-4">
+                  {content.split('\n').map((line, index) => <p key={index}>{line}</p>)}
+                </div>
               </GlassBox>
             );
           })

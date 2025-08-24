@@ -10,10 +10,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['Comic Neue', 'sans-serif'],
+        sans: ['var(--font-inter)', 'sans-serif'],
         headline: ['Comic Neue', 'sans-serif'],
-        serif: ['Comic Neue', 'serif'],
-        code: ['monospace'],
       },
       colors: {
         background: 'hsl(var(--background))',
@@ -89,10 +87,6 @@ export default {
             height: '0',
           },
         },
-        'sway': {
-          '0%': { transform: 'rotate(-1deg) translateX(-5px)' },
-          '100%': { transform: 'rotate(1deg) translateX(5px)' },
-        },
         'fade-in-up': {
             '0%': {
                 opacity: '0',
@@ -107,8 +101,7 @@ export default {
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
-        'sway': 'sway 15s infinite alternate cubic-bezier(0.33, 1, 0.68, 1)',
-        'fade-in-up': 'fade-in-up 0.8s cubic-bezier(0.33, 1, 0.68, 1) forwards'
+        'fade-in-up': 'fade-in-up 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both'
       },
     },
   },
