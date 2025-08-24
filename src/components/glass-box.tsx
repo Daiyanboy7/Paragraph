@@ -12,9 +12,9 @@ export function GlassBox({ children, className, ...props }: GlassBoxProps) {
   return (
     <div
       className={cn(
-        'w-full rounded-2xl p-6 shadow-2xl shadow-primary/10',
-        'bg-white/20 dark:bg-black/20 backdrop-blur-lg border border-white/20',
-        'transition-all duration-1000 ease-in-out',
+        'w-full rounded-lg p-6 shadow-md',
+        'bg-card text-card-foreground border',
+        'transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1',
         className
       )}
       {...props}

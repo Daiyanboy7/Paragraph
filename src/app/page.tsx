@@ -133,27 +133,20 @@ export default function Home() {
   }, []);
 
   return (
-    <main className="relative min-h-screen w-full overflow-auto bg-background p-8 font-body">
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-accent/10 to-background blur-3xl"></div>
-      
-      <header className="relative z-10 text-center mb-16 animate-fade-in-up">
-        <h1 className="text-6xl font-bold font-headline text-foreground/90 tracking-tight">
+    <main className="min-h-screen w-full bg-background p-4 sm:p-8">
+      <header className="text-center mb-12">
+        <h1 className="text-4xl sm:text-5xl font-bold font-headline text-foreground/90 tracking-tight">
           Vitreous Writer
         </h1>
-        <p className="text-muted-foreground mt-2 text-lg">
+        <p className="text-muted-foreground mt-2 text-md sm:text-lg">
           Where your words float in a sea of tranquility.
         </p>
       </header>
       
-      <div className="relative z-10 max-w-3xl mx-auto flex flex-col gap-8">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
         {paragraphs.map((paragraph, i) => {
-            const animationDelay = `${i * 150}ms`;
             return (
-              <GlassBox
-                key={i}
-                className="opacity-0 animate-fade-in-up"
-                style={{ animationDelay }}
-              >
+              <GlassBox key={i}>
                 {paragraph.split('\n').map((line, index) => <p key={index}>{line}</p>)}
               </GlassBox>
             );
