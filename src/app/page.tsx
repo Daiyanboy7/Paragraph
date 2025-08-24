@@ -2,12 +2,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { suggestLayout, type SuggestLayoutOutput } from '@/ai/flows/suggest-layout';
 import { GlassBox } from '@/components/glass-box';
-import { Loader2 } from 'lucide-react';
-import { useToast } from '@/hooks/use-toast';
-import { Textarea } from '@/components/ui/textarea';
-import { Button } from '@/components/ui/button';
 
 const initialText = `A Day Labourer
 The life of a day labourer is full of hard work, honesty, and sacrifice. A day
@@ -131,59 +126,10 @@ support, and honour our farmers—they are the true heroes of our land.`;
 
 export default function Home() {
   const [paragraphs, setParagraphs] = useState<string[]>([]);
-  const [layout, setLayout] = useState<SuggestLayoutOutput | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const { toast } = useToast();
-  const [text, setText] = useState(initialText);
-
-  const getLayout = async (paragraphsToLayout: string[]) => {
-    if (paragraphsToLayout.length === 0) {
-      setLayout(null);
-      return;
-    }
-    setIsLoading(true);
-    setLayout(null);
-    try {
-      const result = await suggestLayout({ paragraphs: paragraphsToLayout });
-      if (result && result.placements) {
-        setParagraphs(paragraphsToLayout);
-        setLayout(result);
-      } else {
-        throw new Error("AI did not return valid placements.");
-      }
-    } catch (e) {
-      console.error(e);
-      toast({
-        title: "AI Layout Failed",
-        description: "Could not generate an AI-assisted layout. Using a default arrangement.",
-        variant: "destructive",
-      });
-      // Fallback layout logic if AI fails
-      const fallbackPlacements = paragraphsToLayout.map((_, index) => ({
-        paragraphIndex: index,
-        x: 50 + (index % 3) * 320, 
-        y: 100 + Math.floor(index / 3) * 250,
-      }));
-      setParagraphs(paragraphsToLayout);
-      setLayout({ placements: fallbackPlacements });
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const handleTextChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
-    setText(event.target.value);
-  };
-  
-  const handleSubmit = () => {
-    const paragraphsFromText = text.split('\n\n').filter(p => p.trim() !== '');
-    getLayout(paragraphsFromText);
-  }
 
   useEffect(() => {
-    // Automatically arrange the initial text on component mount
-    handleSubmit();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    const paragraphsFromText = initialText.split('\n\n').filter(p => p.trim() !== '');
+    setParagraphs(paragraphsFromText);
   }, []);
 
   return (
@@ -199,42 +145,20 @@ export default function Home() {
         </p>
       </header>
       
-      <div className="relative z-10 max-w-2xl mx-auto flex flex-col gap-4 mb-16">
-        <Textarea 
-          value={text}
-          onChange={handleTextChange}
-          placeholder="Enter your paragraphs here, separated by new lines..."
-          className="w-full min-h-[150px] bg-white/10 dark:bg-black/10 backdrop-blur-sm border-white/20"
-          rows={5}
-        />
-        <Button onClick={handleSubmit} disabled={isLoading} size="lg">
-          {isLoading ? <Loader2 className="h-5 w-5 animate-spin mr-2" /> : null}
-          Arrange My Thoughts
-        </Button>
-      </div>
-
-      <div className="relative h-[2400px] w-full max-w-6xl mx-auto">
-        {isLoading && !layout ? (
-          <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-            <Loader2 className="h-12 w-12 animate-spin text-primary" />
-            <p className="mt-4 text-muted-foreground">AI is arranging your thoughts...</p>
-          </div>
-        ) : (
-          layout?.placements.map((placement, i) => {
-            const paragraph = paragraphs[placement.paragraphIndex];
-            if (!paragraph) return null;
+      <div className="relative z-10 max-w-3xl mx-auto flex flex-col gap-8">
+        {paragraphs.map((paragraph, i) => {
+            const animationDelay = `${i * 150}ms`;
             return (
               <GlassBox
-                key={placement.paragraphIndex}
-                x={placement.x}
-                y={placement.y}
-                delay={i * 150}
+                key={i}
+                className="opacity-0 animate-fade-in-up"
+                style={{ animationDelay }}
               >
                 {paragraph.split('\n').map((line, index) => <p key={index}>{line}</p>)}
               </GlassBox>
             );
           })
-        )}
+        }
       </div>
     </main>
   );
